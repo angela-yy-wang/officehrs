@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DayPilotCalendar } from '@daypilot/daypilot-lite-react';
-import { fetchSessions, createSession, deleteSession, getCookie, fetchCourses } from '../services/api';
+import { fetchSessions, createSession, deleteSession, getCookie } from '../services/api';
 import './TAView.css';
 
 function TAView() {
@@ -8,8 +8,6 @@ function TAView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newSessionName, setNewSessionName] = useState('');
   const [selectedTimeRange, setSelectedTimeRange] = useState(null);
-  const [courses, setCourses] = useState([]);
-  const [selectedCourseId, setSelectedCourseId] = useState(null);
   const calendarRef = useRef();
 
   useEffect(() => {
@@ -31,10 +29,6 @@ function TAView() {
       calendarRef.current.control.update();
     }
   }, []);
-
-  useEffect(() => {
-  fetchCourses().then(setCourses);
-}, []);
 
   const onTimeRangeSelected = args => {
     setSelectedTimeRange(args);
