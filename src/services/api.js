@@ -27,6 +27,15 @@ export function getUserIdCookie() {
   return decodeURIComponent(cookie.substring(start + prefix.length, end).trim());
 }
 
+// Logs the user out by expiring the login cookies set by LoginServlet/RegisterServlet,
+// then sends them to the guest page
+export function logout() {
+  const expired = "path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  document.cookie = `loginemail=; ${expired}`;
+  document.cookie = `userid=; ${expired}`;
+  window.location.href = "/finalproject/guest";
+}
+
 // Returns all sessions to be displayed on the calendar
 export async function fetchSessions() {
   const res = await fetch(`${BACKEND_URL}/sessions`);

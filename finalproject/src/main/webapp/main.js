@@ -193,6 +193,7 @@ function updateHeader() {
 function logout() {
 	//setting the expiration into the past to kill the cookie
 	document.cookie = "loginemail=; path=/; expires=Sat, 01 Jan 2000 00:00:00 UTC;";
+	document.cookie = "userid=; path=/; expires=Sat, 01 Jan 2000 00:00:00 UTC;";
     window.location.href = "search.html"; //default page should be the search page
 }
 

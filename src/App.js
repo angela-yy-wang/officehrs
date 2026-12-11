@@ -1,19 +1,29 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import TAView from "./calendar/TAView";
 import StudentView from "./calendar/StudentView";
 import GuestView from "./pages/guestView";
 import FavoritesPage from "./calendar/FavoritesPage";
+import { getCookie, logout } from "./services/api";
 
 function App() {
+  const loginEmail = getCookie();
+
   return (
     <Router basename="/finalproject">
       <div>
-        {/* Simple Nav Bar */}
-          <nav style={{ padding: "10px", backgroundColor: "#84a9ac" }}>
-            <Link to="/student" style={{ marginRight: "20px", color: "white", textDecoration: "none" }}>Student View</Link>
-            <Link to="/ta" style={{ color: "white", textDecoration: "none" }}>TA View</Link>
+        {/* Signed-in bar with log out */}
+        {loginEmail && (
+          <nav style={{ padding: "10px", backgroundColor: "#84a9ac", display: "flex", justifyContent: "flex-end", alignItems: "center", color: "white" }}>
+            {loginEmail}
+            <button
+              onClick={logout}
+              style={{ marginLeft: "12px", padding: "4px 12px", border: "1px solid white", borderRadius: "4px", background: "transparent", color: "white", cursor: "pointer" }}
+            >
+              Log out
+            </button>
           </nav>
+        )}
         {/* Routes */}
         <Routes>
           <Route path="/" element={<Navigate to="/guest" />} /> {/* Auto redirect */}
