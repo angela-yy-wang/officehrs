@@ -3,7 +3,6 @@ package finalproject;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -47,9 +46,6 @@ public class OfficeHourServlet extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
 
-    //FOR MY TEAMMATES: CHANGE THE DATABASE CREDENTIALS HERE
-    private static final String sqlusername= "root";
-    private static final String sqlpassword = "AWang@SQL01!";
 
     @Override
     public void init() throws ServletException {
@@ -63,7 +59,7 @@ public class OfficeHourServlet extends HttpServlet {
     }
 
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection("jdbc:mysql://localhost:3306/finalproject", sqlusername, sqlpassword);
+        return Database.getConnection();
     }
 
     private static final String GET_ALL_SESSIONS = 

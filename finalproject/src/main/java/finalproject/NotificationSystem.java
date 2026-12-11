@@ -439,24 +439,11 @@ class NotificationRepository {
  * Class to manage database connections
  */
 class ConnectionManager {
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/finalproject";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "AWang@SQL01!";
-    
-    static {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            System.err.println("MySQL JDBC Driver not found: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-    
     /**
      * Get a database connection
      */
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        return Database.getConnection();
     }
     
     /**

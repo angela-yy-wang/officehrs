@@ -3,7 +3,6 @@ package finalproject;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -20,9 +19,6 @@ import javax.servlet.http.HttpServletResponse;
 public class Validate extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
-	//FOR THE GRADERS: CHANGE THE DATABASE CREDENTIALS HERE
-	private static final String sqlusername= "root";
-    private static final String sqlpassword = "AWang@SQL01!";
 	
 	protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String fieldToValidate = request.getParameter("field");
@@ -51,7 +47,7 @@ public class Validate extends HttpServlet {
 
 		        try {
 		        	//establish a connection with the database and query it
-		        	conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/finalproject", sqlusername, sqlpassword);
+		        	conn = Database.getConnection();
 		        	ps = conn.prepareStatement("SELECT * FROM Users WHERE Email = ?");
 		            ps.setString(1, email);
 		            rs = ps.executeQuery();

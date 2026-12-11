@@ -17,9 +17,6 @@ public class RegisterServlet extends HttpServlet {
 	
     private static final long serialVersionUID = 1L;
     
-    //FOR MY TEAMMATES: CHANGE THE DATABASE CREDENTIALS HERE
-    private static final String sqlusername= "root";
-    private static final String sqlpassword = "AWang@SQL01!";
     
     Gson gson = new Gson();
 
@@ -51,7 +48,7 @@ public class RegisterServlet extends HttpServlet {
 
         try {
         	//establish a connection with the database and query it
-        	conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/finalproject", sqlusername, sqlpassword);
+        	conn = Database.getConnection();
         	ps = conn.prepareStatement("SELECT * FROM Users WHERE Email = ?");
             ps.setString(1, email);
             rs = ps.executeQuery();

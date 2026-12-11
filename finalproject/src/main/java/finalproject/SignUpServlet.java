@@ -2,7 +2,6 @@ package finalproject;
 
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.io.PrintWriter;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,9 +21,6 @@ import com.google.gson.Gson;
 public class SignUpServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     
-    // Database connection info - matching other servlets
-    private static final String sqlusername = "root";
-    private static final String sqlpassword = "AWang@SQL01!";
     
     // SQL queries
     private static final String GET_ALL_SIGNUPS = 
@@ -91,7 +87,7 @@ public class SignUpServlet extends HttpServlet {
     }
     
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection("jdbc:mysql://localhost:3306/finalproject", sqlusername, sqlpassword);
+        return Database.getConnection();
     }
     
     // Load all existing signups from database into BST on startup

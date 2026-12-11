@@ -15,8 +15,6 @@ import com.google.gson.Gson;
 public class GuestCourseServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
-    private static final String sqlusername= "root";
-    private static final String sqlpassword = "AWang@SQL01!";
 
     Gson gson = new Gson(); 
 
@@ -38,7 +36,7 @@ public class GuestCourseServlet extends HttpServlet {
         String message = "";
       
         try {
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/finalproject", sqlusername,sqlpassword);
+            conn = Database.getConnection();
             ps = conn.prepareStatement(
                  "SELECT s.SessionID, c.CourseName, s.StartTime, s.EndTime "
                  + "FROM Sessions s "
